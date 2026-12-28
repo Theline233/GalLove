@@ -1,0 +1,20 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "gallove-desktop"
+description = "Window-scoped WeChat reply suggestions for Windows"
+requires-python = ">=3.12"
+dynamic = ["version", "dependencies"]
+
+[tool.setuptools]
+include-package-data = false
+
+[tool.setuptools.packages.find]
+include = ["galgame_assistant", "galgame_assistant.*"]
+namespaces = false
+
+[tool.setuptools.dynamic]
+version = {attr = "galgame_assistant.__version__"}
+dependencies = {file = ["requirements.txt"]}

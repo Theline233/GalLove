@@ -295,10 +295,12 @@ class Storage:
         profile_id: int,
         query_text: str,
         limit: int = 12,
+        *,
+        require_match: bool = False,
     ) -> list[MemoryItem]:
         """Rank memories by keyword/bigram overlap with query_text, boosted for taboos and recency."""
         memories = self.list_memories(profile_id)
-        if len(memories) <= limit:
+        if len(memories) <= limit and not require_match:
             return memories
 
         query_lower = (query_text or "").lower().strip()
@@ -309,11 +311,20 @@ class Storage:
                 if not chunk.isspace():
                     tokens.add(chunk)
 
+        if require_match:
+            # Automated requests must never fill spare context with unrelated
+            # memories, in particular prior feedback containing quoted messages.
+            tokens = {token for token in tokens if len(token) >= 2 and token.isalnum()}
+            if not tokens:
+                return []
+
         scored: list[tuple[float, int, MemoryItem]] = []
         total = len(memories)
         for idx, mem in enumerate(memories):
             content_lower = mem.content.lower()
             overlap = sum(1 for tok in tokens if tok in content_lower)
+            if require_match and (not overlap or mem.category in ("成功话术", "翻车教训")):
+                continue
             priority_bonus = 1.5 if mem.category in ("雷区", "翻车教训") else (0.8 if mem.category == "成功话术" else 0.0)
             recency_bonus = (total - idx) / max(total, 1) * 0.5
             score = overlap * 2.0 + priority_bonus + recency_bonus
@@ -423,7 +434,7 @@ class Storage:
             effort=raw.get("effort", "low"),
             auto_paste=_bool("auto_paste", True),
             dock_to_wechat=_bool("dock_to_wechat", True),
-            dock_position=raw.get("dock_position", "bottom"),
+            dock_position=raw.get("dock_position", "top"),
             capture_mode=raw.get("capture_mode", "region"),
             api_base_url=raw.get("api_base_url", "https://api.openai.com/v1"),
             api_key=raw.get("api_key", ""),
