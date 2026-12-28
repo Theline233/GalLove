@@ -1,0 +1,47 @@
+# Local profiles, conversation history, feedback and API settings
+/data/
+*.db
+*.db-*
+*.sqlite
+*.sqlite-*
+*.sqlite3
+*.sqlite3-*
+.env
+.env.*
+!.env.example
+*.key
+*.pem
+
+# Private exports, screen captures and provider output
+/captures/
+/screenshots/
+/exports/
+/logs/
+gallove_cap_*.png
+gallove_out_*.json
+gallove_schema_*.json
+*.log
+*.log.*
+
+# Python and pip
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+*.whl
+/pip-*/
+/build/
+/dist/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# Local tooling
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
+Desktop.ini
