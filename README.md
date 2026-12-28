@@ -1,21 +1,23 @@
 # GalLove · Galgame 恋爱回复助手
 
-在电脑版微信里选好一个独立单聊窗口，对方发来新文字时，GalLove 就会在屏幕顶部给出 **4 条回复建议**，不用手动截图。比如收到「周末要不要一起去看展？」，你可以直接答应、开个玩笑、约时间，或提议看完去喝杯咖啡。点一张卡片，确认收件人和措辞，**最后由你自己发送**。
+在电脑版微信里选好一个独立单聊窗口，对方发来新文字时，GalLove 就会在屏幕顶部给出 **4 条回复建议**，不用手动截图。点一张卡片，确认收件人和措辞，**最后由你自己发送**。
+
+**[下载最新版 ZIP](https://github.com/Theline233/GalLove/archive/refs/heads/main.zip)** · [安装与试用](#首次运行) · [跟随微信单聊](#跟随微信单聊) · [参与开发](CONTRIBUTING.md)
 
 ![GalLove 用虚构的看展邀约展示四张横排回复卡片](docs/images/replies.png)
 
 *图中为虚构示例。情绪、危险度和好感变化是建议，不代表对方的真实想法。*
 
-[首次运行](#首次运行) · [选择回复引擎](#选择回复引擎) · [跟随微信单聊](#跟随微信单聊) · [常见问题](#常见问题) · [数据与隐私](#数据与隐私) · [参与开发](CONTRIBUTING.md)
-
 ## 首次运行
 
 准备一台 Windows 电脑。**只想试界面，不需要微信、Codex 或 API Key**。使用微信实时回复时，还需要 PC 微信；推荐的选窗方式使用 Windows 简体中文 OCR（文字识别）。
 
-1. **下载并解压。** 登录有仓库访问权限的 GitHub 账号。若 `main` 还没有 `install-runtime.bat`，先切到 [feature/live-chat 分支](https://github.com/Theline233/GalLove/tree/feature/live-chat)。点 **Code → Download ZIP**，解压到自己可写的文件夹。打开能同时看到 `install-runtime.bat` 和 `start.bat` 的那一层。
+1. **下载并解压。** [下载最新版 ZIP](https://github.com/Theline233/GalLove/archive/refs/heads/main.zip)，或在仓库首页点 **Code → Download ZIP**。解压到自己可写的文件夹，打开 `GalLove-main`，确认能看到 `install-runtime.bat` 和 `start.bat`。不需要登录 GitHub 或安装 Git。
 2. **确认 Python 3.12。** 在 PowerShell 运行 `py -3.12 --version`，看到 `Python 3.12.x` 就可以继续。如果没有，按 [Python 官方 Windows 指南](https://docs.python.org/zh-cn/3/using/windows.html) 安装 Python 安装管理器，用 `py install 3.12` 安装，再检查一次。
-3. **双击 [install-runtime.bat](install-runtime.bat)。** 首次安装需要联网下载依赖。等安装窗口正常关闭；若看到 `Installation failed`，请先检查上方的报错。
-4. **双击 [start.bat](start.bat)。** 屏幕顶部会出现 GalLove 悬浮条。以后日常启动只需这一步。启动时不会自动读取聊天。
+3. **双击 `install-runtime.bat`。** 首次安装需要联网下载依赖。等安装窗口正常关闭；若看到 `Installation failed`，请先检查上方的报错。
+4. **双击 `start.bat`。** 屏幕顶部会出现 GalLove 悬浮条。以后日常启动只需这一步。启动时不会自动读取聊天。
+
+第一次用可以先按下面的例子离线试用。想直接接入微信，请先 [选择回复引擎](#选择回复引擎)，再 [跟随微信单聊](#跟随微信单聊)。遇到问题可查 [常见问题](#常见问题) 和 [数据与隐私](#数据与隐私)。
 
 ### 不连微信，先试四张卡片
 
@@ -94,7 +96,7 @@ codex login status
 | `init_denied` / 初始化被拒绝 | 退出旧版，运行安装脚本，再从 `start.bat` 启动已安装版本。某些项目目录的 Windows 权限会限制直接从 `.venv` 启动的程序。不要复制登录凭据。 |
 | `home_locked` / 文件被占用 | 等使用文件的程序完成操作后再试，不要强删锁文件。 |
 
-**只排查 Codex：** 双击 [check-codex.bat](check-codex.bat)，按 **Y** 测试一次，按 **N** 取消。它使用本机登录和默认模型，不使用设置中的模型覆盖。已在设置中测通就不必重复调用。
+**只排查 Codex：** 在解压目录双击 `check-codex.bat`，按 **Y** 测试一次，按 **N** 取消。它使用本机登录和默认模型，不使用设置中的模型覆盖。已在设置中测通就不必重复调用。
 
 ## 更新与本地数据
 

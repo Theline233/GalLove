@@ -4,10 +4,10 @@
 
 ## 在本机运行源码
 
-有仓库权限后，用自己的 GitHub 账号克隆仓库。若实时版尚未合入 `main`，用下面的命令取到带选窗功能的版本：
+只想在本机运行源码，直接克隆仓库即可。如果想提交改动但没有写入权限，先在 GitHub 上点 **Fork**，再把下面的地址替换成自己仓库的克隆地址。
 
 ```powershell
-git clone --branch feature/live-chat https://github.com/Theline233/GalLove.git
+git clone https://github.com/Theline233/GalLove.git
 cd GalLove
 ```
 
@@ -38,7 +38,7 @@ py -3.12 -m venv .venv
 ## 提交一个改动
 
 1. 在 Issues 里确认分工，写清使用场景和验收条件。一个分支只处理一个问题。
-2. 通常从最新的 `main` 建分支。若要基于尚未合并的实时版继续开发，把下面的 `main` 换成 `feature/live-chat`，从它新建自己的分支。
+2. 从最新的 `main` 建分支。如果使用自己的 Fork，先在 GitHub 上点 **Sync fork** 同步主仓库。
 
    ```powershell
    git switch main
@@ -53,7 +53,7 @@ py -3.12 -m venv .venv
    ```
 
 4. 用 `git add` 指定要提交的文件，检查 `git diff --cached`。不要提交私人数据，也不要把真实聊天内容粘到 Issue 或 PR 里。
-5. 提交后运行 `git push -u origin HEAD`。向第 2 步选择的基础分支发起 Pull Request，避免把整套实时功能又提交一次。描述用户会看到什么变化、如何复现、已跑的测试以及尚未验证的场景。
+5. 提交后运行 `git push -u origin HEAD`，向 `Theline233/GalLove` 的 `main` 分支发起 Pull Request。描述用户会看到什么变化、如何复现、已跑的测试以及尚未验证的场景。
 
 ## 微信相关改动的验收
 
