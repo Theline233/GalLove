@@ -86,7 +86,7 @@ class AppSettings:
     effort: str = "low"  # "low" | "medium" | "high"
     auto_paste: bool = True
     dock_to_wechat: bool = True
-    dock_position: str = "bottom"  # "bottom" | "right"
+    dock_position: str = "top"  # screen top | WeChat bottom | WeChat right
     capture_mode: str = "region"  # "region" | "window"
     api_base_url: str = "https://api.openai.com/v1"
     api_key: str = ""

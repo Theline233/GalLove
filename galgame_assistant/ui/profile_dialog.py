@@ -158,7 +158,7 @@ class ProfileDialog(QDialog):
 
         tip = QLabel(
             "粘贴或导入你们的历史聊天文本（支持 .txt / .json，格式如 “她：...” / “我：...” 或带时间戳导出文本）。\n"
-            "不破解微信数据库、安全无风控；AI 会自动提炼她的习惯、雷区和你的说话风格。"
+            "点击分析会把整理后末尾最多 12000 字交给当前引擎，提炼习惯、雷区和说话风格。"
         )
         tip.setWordWrap(True)
         tip.setStyleSheet("color: #b8c2e0; font-size: 12px;")

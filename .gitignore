@@ -20,6 +20,8 @@
 gallove_cap_*.png
 gallove_out_*.json
 gallove_schema_*.json
+gallove_live_*/
+gallove_fixture_*/
 *.log
 *.log.*
 
